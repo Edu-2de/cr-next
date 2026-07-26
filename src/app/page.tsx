@@ -9,6 +9,7 @@ import { MIST, PAPER } from "@/lib/palette";
 import { PixelDissolve } from "@/components/ui/PixelDissolve";
 import { ProductsSection } from "@/components/sections/products/ProductsSection";
 import { ServicesSection } from "@/components/sections/services/ServicesSection";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 
 const homeStyles = tv({
   slots: {
@@ -34,6 +35,7 @@ export default function Home() {
         <AboutStage />
       </main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }
