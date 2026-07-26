@@ -9,7 +9,7 @@ const whatsappButtonStyles = tv({
   slots: {
     wrap: "fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-50 sm:right-6 sm:bottom-6",
     button:
-      "flex size-14 items-center justify-center rounded-full bg-ink-950 text-white shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)] transition-transform hover:scale-105 sm:size-16",
+      "flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)] transition-transform hover:scale-105 sm:size-16",
   },
 });
 
