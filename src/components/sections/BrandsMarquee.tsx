@@ -1,7 +1,6 @@
 "use client";
 
 import hercImg from "@/assets/images/brand-hercules-logo.jpg";
-import marImg from "@/assets/images/brand-marathon-logo.jpg";
 import mercosulImg from "@/assets/images/brand-mercosul-logo.jpg";
 import novaImg from "@/assets/images/brand-nova-logo.jpg";
 import wegImg from "@/assets/images/brand-weg-logo.jpg";
@@ -24,7 +23,6 @@ export type Brand = { id: string; name: string; src: typeof hercImg };
 
 export const BRANDS: Brand[] = [
   { id: "hercules", name: "Hercules", src: hercImg },
-  { id: "marathon", name: "Marathon", src: marImg },
   { id: "mercosul", name: "Mercosul", src: mercosulImg },
   { id: "nova", name: "Nova", src: novaImg },
   { id: "weg", name: "WEG", src: wegImg },

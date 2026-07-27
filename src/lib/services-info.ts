@@ -1,5 +1,5 @@
-import diagnosticsImg from "@/assets/images/service-diagnostics.jpg";
 import maintenanceImg from "@/assets/images/service-maintenance.jpg";
+import rebobinagemImg from "@/assets/images/rebobinagem.jpg";
 import saleImg from "@/assets/images/service-sale.jpg";
 
 export type Service = { id: string; src: typeof maintenanceImg; title: string; description: string };
@@ -15,7 +15,7 @@ export const SERVICES: Service[] = [
   },
   {
     id: "diagnostics",
-    src: diagnosticsImg,
+    src: rebobinagemImg,
     title: "Recuperação e Rebobinagem",
     description:
       "Oferecemos serviços especializados de rebobinagem, reforma e recuperação técnica para motores elétricos e geradores de todas as potências e portes. Em nossa oficina própria, unimos equipamentos de alta precisão a uma equipe de técnicos altamente qualificados para realizar diagnósticos detalhados, testes rigorosos e processos que restauram o desempenho original do equipamento. Cada serviço é entregue com a reconhecida garantia CR Mesquita & Cia Ltda., assegurando confiabilidade, eficiência energética e máxima vida útil operacional para o seu patrimônio.",

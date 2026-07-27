@@ -1,6 +1,5 @@
 import { tv } from "tailwind-variants";
 import { AboutSection } from "./AboutSection";
-import { CrMesquitaZoomTransition } from "./CrMesquitaZoomTransition";
 
 const aboutStageStyles = tv({
   slots: {
@@ -13,7 +12,6 @@ export function AboutStage() {
 
   return (
     <div className={stage()}>
-      <CrMesquitaZoomTransition />
       <AboutSection />
     </div>
   );
