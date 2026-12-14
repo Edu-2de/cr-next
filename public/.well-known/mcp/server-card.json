@@ -1,0 +1,9 @@
+{
+  "name": "br.com.crmesquita/site",
+  "title": "CR Mesquita Motores Elétricos",
+  "description": "Consulta de contato, produtos e serviços da CR Mesquita (Porto Alegre, RS).",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.crmesquita.com.br",
+  "remotes": [{ "type": "streamable-http", "url": "https://www.crmesquita.com.br/mcp" }],
+  "capabilities": { "tools": { "listChanged": false } }
+}

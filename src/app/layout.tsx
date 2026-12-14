@@ -3,7 +3,10 @@ import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { tv } from "tailwind-variants";
 import buildingFacadeImg from "@/assets/images/building-facade.jpg";
 import { ADDRESS_CITY, FOUNDED_YEAR, LATITUDE, LONGITUDE, PHONE_HREF, WEBSITE_URL } from "@/lib/business-info";
+import { PRODUCTS } from "@/lib/products-info";
 import { SERVICES } from "@/lib/services-info";
+import { FAQ, SAME_AS } from "@/lib/agent-data";
+import { WebMcp } from "@/components/agent/WebMcp";
 import { LenisProvider } from "@/providers/LenisProvider";
 import "./globals.css";
 
@@ -15,39 +18,75 @@ const BRAND_COLOR = "#2f7cc9";
 // LocalBusiness structured data — real facts pulled from lib/business-info.ts
 // and lib/services-info.ts, the same sources the page's own footer/contact/
 // services sections use.
+const BUSINESS_ID = `${WEBSITE_URL}/#business`;
+
 const STRUCTURED_DATA = {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: "CR Mesquita Motores Elétricos",
-  description: SITE_DESCRIPTION,
-  url: WEBSITE_URL,
-  image: new URL(buildingFacadeImg.src, WEBSITE_URL).toString(),
-  telephone: PHONE_HREF.replace("tel:", ""),
-  foundingDate: String(FOUNDED_YEAR),
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: ADDRESS_CITY.split(",")[0].trim(),
-    addressRegion: "RS",
-    addressCountry: "BR",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: LATITUDE,
-    longitude: LONGITUDE,
-  },
-  areaServed: "BR",
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Serviços",
-    itemListElement: SERVICES.map((service) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: service.title,
-        description: service.description,
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": BUSINESS_ID,
+      name: "CR Mesquita Motores Elétricos",
+      description: SITE_DESCRIPTION,
+      url: WEBSITE_URL,
+      image: new URL(buildingFacadeImg.src, WEBSITE_URL).toString(),
+      telephone: PHONE_HREF.replace("tel:", ""),
+      foundingDate: String(FOUNDED_YEAR),
+      sameAs: SAME_AS,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: ADDRESS_CITY.split(",")[0].trim(),
+        addressRegion: "RS",
+        addressCountry: "BR",
       },
+      geo: { "@type": "GeoCoordinates", latitude: LATITUDE, longitude: LONGITUDE },
+      areaServed: "BR",
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Serviços",
+        itemListElement: SERVICES.map((service) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: service.title, description: service.description },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${WEBSITE_URL}/#website`,
+      url: WEBSITE_URL,
+      name: "CR Mesquita",
+      inLanguage: "pt-BR",
+      publisher: { "@id": BUSINESS_ID },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${WEBSITE_URL}/#webpage`,
+      url: WEBSITE_URL,
+      name: SITE_TITLE,
+      isPartOf: { "@id": `${WEBSITE_URL}/#website` },
+    },
+    ...SERVICES.map((service) => ({
+      "@type": "Service",
+      name: service.title,
+      description: service.description,
+      provider: { "@id": BUSINESS_ID },
+      areaServed: "BR",
     })),
-  },
+    ...PRODUCTS.map((product) => ({
+      "@type": "Product",
+      name: product.title,
+      description: product.description,
+      brand: { "@id": BUSINESS_ID },
+    })),
+    {
+      "@type": "FAQPage",
+      mainEntity: FAQ.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: { "@type": "Answer", text: item.a },
+      })),
+    },
+  ],
 };
 
 const rootLayoutStyles = tv({
@@ -138,6 +177,7 @@ export default function RootLayout({
     >
       <body className={body()}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
+        <WebMcp />
         <LenisProvider>{children}</LenisProvider>
       </body>
     </html>

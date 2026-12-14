@@ -17,6 +17,9 @@ const FOOTER_LINKS = [
   { label: "Produtos", href: "#products" },
   { label: "Serviços", href: "#services" },
   { label: "Sobre", href: "#about" },
+  { label: "Sobre a empresa", href: "/sobre" },
+  { label: "Contato", href: "/contato" },
+  { label: "Termos e privacidade", href: "/termos" },
 ];
 
 const footerStyles = tv({

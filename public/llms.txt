@@ -1,0 +1,25 @@
+# CR Mesquita Motores Elétricos
+
+> Venda, manutenção, rebobinagem e assistência técnica de motores elétricos industriais em Porto Alegre, RS, desde 1975. Marcas: WEG, Hércules, Marathon, Nova e Mercosul (antiga Eberle).
+
+## Páginas
+- [Início](https://www.crmesquita.com.br/): produtos, serviços e visão geral
+- [Sobre](https://www.crmesquita.com.br/sobre): história e atuação da empresa
+- [Contato](https://www.crmesquita.com.br/contato): telefone, WhatsApp e endereço
+- [Termos e privacidade](https://www.crmesquita.com.br/termos): termos de uso e privacidade
+
+## Produtos
+- Motores trifásicos (0,16 a 200 CV, 2/4/6/8 polos)
+- Motores monofásicos (0,5 a 3 CV, 2/4 polos)
+- Chaves de partida (0,16 a 10 CV, 220 V e 380 V)
+
+## Serviços
+- Assistência Técnica, Recuperação e Rebobinagem, Pós-Venda
+
+## Contato
+- Telefone: +55 51 3342-2152
+- WhatsApp: https://wa.me/5551983422322
+
+## Para agentes
+- [Homepage em Markdown](https://www.crmesquita.com.br/markdown)
+- [MCP Server Card](https://www.crmesquita.com.br/.well-known/mcp/server-card.json)
