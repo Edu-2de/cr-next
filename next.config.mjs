@@ -4,6 +4,14 @@ const nextConfig = {
   // context cleanup against the next context creation, reliably losing it.
   reactStrictMode: false,
   allowedDevOrigins: ["192.168.0.11", "*"],
+  async redirects() {
+    return [
+      { source: "/about", destination: "/sobre", permanent: true },
+      { source: "/contact", destination: "/contato", permanent: true },
+      { source: "/terms", destination: "/termos", permanent: true },
+      { source: "/privacy", destination: "/termos", permanent: true },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: [

@@ -8,7 +8,8 @@ function compileShader(gl: WebGL2RenderingContext, type: number, source: string)
   const shader = gl.createShader(type);
   if (!shader) {
     if (gl.isContextLost()) return null;
-    throw new Error("Unable to create shader");
+    console.warn("Aurora: unable to create shader");
+    return null;
   }
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
@@ -16,7 +17,8 @@ function compileShader(gl: WebGL2RenderingContext, type: number, source: string)
     const info = gl.getShaderInfoLog(shader);
     gl.deleteShader(shader);
     if (gl.isContextLost()) return null;
-    throw new Error(`Shader compile error: ${info}`);
+    console.warn(`Aurora: shader compile error: ${info}`);
+    return null;
   }
   return shader;
 }
@@ -40,14 +42,16 @@ export function useAuroraShader(
     const program = gl.createProgram();
     if (!program) {
       if (gl.isContextLost()) return;
-      throw new Error("Unable to create program");
+      console.warn("Aurora: unable to create program");
+      return;
     }
     gl.attachShader(program, vertexShader);
     gl.attachShader(program, fragmentShader);
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       if (gl.isContextLost()) return;
-      throw new Error(`Program link error: ${gl.getProgramInfoLog(program)}`);
+      console.warn(`Aurora: program link error: ${gl.getProgramInfoLog(program)}`);
+      return;
     }
     gl.useProgram(program);
 

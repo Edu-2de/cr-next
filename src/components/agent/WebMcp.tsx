@@ -12,6 +12,7 @@ export function WebMcp() {
   useEffect(() => {
     const modelContext = (navigator as Navigator & { modelContext?: ModelContext }).modelContext;
     if (!modelContext?.registerTool) return;
+    if ((window as unknown as { __crWebMcp?: boolean }).__crWebMcp) return;
     const controller = new AbortController();
     for (const tool of AGENT_TOOLS) {
       try {

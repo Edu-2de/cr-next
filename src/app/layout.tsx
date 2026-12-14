@@ -7,6 +7,7 @@ import { PRODUCTS } from "@/lib/products-info";
 import { SERVICES } from "@/lib/services-info";
 import { FAQ, SAME_AS } from "@/lib/agent-data";
 import { WebMcp } from "@/components/agent/WebMcp";
+import { webMcpInlineScript } from "@/components/agent/webMcpScript";
 import { LenisProvider } from "@/providers/LenisProvider";
 import "./globals.css";
 
@@ -177,6 +178,7 @@ export default function RootLayout({
     >
       <body className={body()}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }} />
+        <script dangerouslySetInnerHTML={{ __html: webMcpInlineScript() }} />
         <WebMcp />
         <LenisProvider>{children}</LenisProvider>
       </body>
