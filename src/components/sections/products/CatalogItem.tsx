@@ -19,7 +19,7 @@ const catalogItemStyles = tv({
     content: "py-10 sm:py-16",
     rowHeight: "overflow-hidden",
     rowInner: "pt-4",
-    description: "max-w-2xl sm:text-lg",
+    description: "max-w-2xl hyphens-auto sm:text-lg",
     specs: "mt-4 flex max-w-2xl flex-col gap-1.5 sm:mt-5",
     titleButton: "block w-full text-left",
   },
@@ -60,7 +60,7 @@ export function CatalogItem({
         </div>
         <div ref={rowHeightRef} className={rowHeight()} style={{ height: index === 0 ? undefined : 0 }}>
           <div ref={rowInnerRef} className={rowInner()} style={{ opacity: index === 0 ? 1 : 0 }}>
-            <Text as="p" size="base" leading="relaxed" color="inkMuted" className={description()}>
+            <Text as="p" size="base" leading="relaxed" align="justify" color="inkMuted" className={description()}>
               {product.description}
             </Text>
             {product.specs.length > 0 && (

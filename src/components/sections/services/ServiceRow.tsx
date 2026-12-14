@@ -16,7 +16,7 @@ const serviceRowStyles = tv({
     row: "border-t border-ink-950/15 py-8 sm:py-14",
     grid: "grid grid-cols-1 gap-4 sm:items-center sm:gap-6 sm:grid-cols-[minmax(0,0.6fr)_minmax(0,1.3fr)_minmax(0,1fr)] sm:gap-x-16 sm:gap-y-10",
     title: "order-2 sm:order-1",
-    description: "order-3 sm:order-2 sm:text-xl",
+    description: "order-3 hyphens-auto sm:order-2 sm:text-xl",
     imageWrap: "relative order-1 block sm:order-3",
     imageBox: "relative h-48 w-full overflow-hidden rounded-md transition-opacity sm:h-60",
     image: "object-cover",
@@ -58,7 +58,7 @@ export function ServiceRow({ service }: { service: Service }) {
         <Text as="h3" variant="rowHeading" color="ink" className={title()}>
           {service.title}
         </Text>
-        <Text as="p" size="lg" leading="relaxed" color="inkMuted" className={description()}>
+        <Text as="p" size="lg" leading="relaxed" align="justify" color="inkMuted" className={description()}>
           {service.description}
         </Text>
         <a
